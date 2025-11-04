@@ -1,0 +1,17 @@
+@font-face {
+    font-family: 'Font Awesome 6 Free';
+    font-style: normal;
+    font-weight: 900;
+    src: url('../fonts/fontawesome-webfont.woff2?v=6.4.0') format('woff2'),
+         url('../fonts/fontawesome-webfont.woff?v=6.4.0') format('woff');
+}
+
+.fas {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+}
+
+.far {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 400;
+}

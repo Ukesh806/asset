@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management - Assets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Asset Management</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="employees.html">Employees</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="storeDropdown" role="button" data-bs-toggle="dropdown">
+                            Store
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="assets.html">Assets</a></li>
+                            <li><a class="dropdown-item" href="category.html">Category</a></li>
+                            <li><a class="dropdown-item" href="reports.html">Reports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="branchDropdown" role="button" data-bs-toggle="dropdown">
+                            Branch
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="branch-details.html">Branch Details</a></li>
+                            <li><a class="dropdown-item" href="branch-assets.html">Branch Assets</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="departmentDropdown" role="button" data-bs-toggle="dropdown">
+                            Department
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="department-details.html">Department Details</a></li>
+                            <li><a class="dropdown-item" href="department-assets.html">Department Assets</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="warehouseDropdown" role="button" data-bs-toggle="dropdown">
+                            Warehouse
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="order.html">Order</a></li>
+                            <li><a class="dropdown-item" href="transfer.html">Transfer</a></li>
+                            <li><a class="dropdown-item" href="claim.html">Claim</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="supplyDropdown" role="button" data-bs-toggle="dropdown">
+                            Supply
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="supply-master.html">Supply Master</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Assets</h2>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAssetModal">
+                <i class="bi bi-plus"></i> Add Asset
+            </button>
+        </div>
+
+        <!-- Asset Table -->
+        <div class="table-responsive">
+            <table id="assetTable" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th class="text-center">Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Model</th>
+                        <th class="text-center">Quantity</th>
+                        <th>Department</th>
+                        <th>Branch</th>
+                        <th class="text-center">Status</th>
+                        <th>Purchase Date</th>
+                        <th class="text-end">Cost</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Add/Edit Asset Modal -->
+    <div class="modal fade" id="addAssetModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Asset</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addAssetForm" onsubmit="event.preventDefault(); saveAsset();">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Asset Name</label>
+                            <input type="text" class="form-control" name="name" required minlength="3" maxlength="100" placeholder="Enter asset name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="category_id" class="form-label">Category</label>
+                            <select name="category_id" class="form-select" required>
+                                <option value="">Select Category</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" class="form-control" name="quantity" min="1" value="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Model Name</label>
+                            <input type="text" class="form-control" name="model_name">
+                            <div class="form-text">Enter the model or version name/number</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" name="status" required>
+                                <option value="">Select Status</option>
+                                <option value="Available">Available</option>
+                                <option value="In Use">In Use</option>
+                                <option value="Under Maintenance">Under Maintenance</option>
+                                <option value="Retired">Retired</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Purchase Date</label>
+                            <input type="date" class="form-control" name="purchase_date">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Purchase Cost (USH)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">USH</span>
+                                <input type="number" class="form-control" name="purchase_cost" step="1" min="0" placeholder="Enter amount in USH">
+                            </div>
+                            <div class="form-text">Enter the cost in Ugandan Shillings (USH)</div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="imageRequired">
+                                <label class="form-check-label" for="imageRequired">
+                                    Add Image
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3" id="imageUploadSection" style="display: none;">
+                            <label class="form-label">Asset Image</label>
+                            <input type="file" class="form-control" name="image" accept="image/*">
+                            <div class="form-text">Supported formats: JPG, PNG, GIF</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Branch</label>
+                            <select class="form-select" name="branch_id">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Department</label>
+                            <select class="form-select" name="department_id">
+                                <option value="">Select Department</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="saveAsset()">Save Asset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Asset Modal -->
+    <div class="modal fade" id="viewAssetModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Asset Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="viewAssetImage" src="" alt="" class="img-fluid mb-3" style="max-height: 300px;">
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Name:</strong></td>
+                                    <td id="viewAssetName"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Category:</strong></td>
+                                    <td id="viewAssetCategory"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Model:</strong></td>
+                                    <td id="viewAssetModel"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Status:</strong></td>
+                                    <td id="viewAssetStatus"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Department:</strong></td>
+                                    <td id="viewAssetDepartment"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Branch:</strong></td>
+                                    <td id="viewAssetBranch"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Purchase Date:</strong></td>
+                                    <td id="viewAssetPurchaseDate"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Purchase Cost:</strong></td>
+                                    <td id="viewAssetPurchaseCost"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div class="modal fade" id="imagePreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Image Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="previewImage" src="" alt="" style="max-width: 100%; max-height: 80vh;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/assets.js"></script>
+</body>
+</html>

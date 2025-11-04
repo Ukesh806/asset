@@ -1,0 +1,78 @@
+/* Custom styles for transfer page */
+.transfer-items-container {
+    min-height: 100px;
+}
+
+.transfer-item {
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.transfer-item .remove-item {
+    color: #dc3545;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.transfer-item .remove-item:hover {
+    color: #c82333;
+}
+
+.status-badge {
+    padding: 0.5em 1em;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-pending {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.status-approved {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.status-rejected {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.status-completed {
+    background-color: #17a2b8;
+    color: #fff;
+}
+
+/* Employee search results */
+#employeeResults {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 5px;
+}
+
+#employeeResults .employee-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#employeeResults .employee-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Table styles */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.required::after {
+    content: '*';
+    color: #dc3545;
+    margin-left: 2px;
+}

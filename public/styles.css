@@ -1,0 +1,118 @@
+/* Modern and responsive styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.table thead {
+    background-color: #f8f9fa;
+}
+
+.btn {
+    border-radius: 5px;
+    padding: 8px 16px;
+}
+
+.form-control {
+    border-radius: 5px;
+    padding: 10px;
+    border: 1px solid #dee2e6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .table-responsive {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #dee2e6;
+    }
+    
+    /* Mobile card view for table rows */
+    .mobile-employee-card {
+        padding: 1rem;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    /* Hide regular table rows on mobile */
+    .employee-row {
+        display: none;
+    }
+    
+    /* Show mobile card view on small screens */
+    .d-md-none {
+        display: table-row !important;
+    }
+    
+    /* Adjust table layout for small screens */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    /* Make action buttons full width on mobile */
+    .action-buttons .btn-group {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .action-buttons .btn {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* For screens larger than mobile */
+@media (min-width: 769px) {
+    /* Hide mobile card view on larger screens */
+    .d-md-none {
+        display: none !important;
+    }
+    
+    /* Show regular table rows */
+    .employee-row {
+        display: table-row;
+    }
+    
+    /* Ensure table cells are visible */
+    .d-none.d-md-table-cell,
+    .d-none.d-sm-table-cell {
+        display: table-cell !important;
+    }
+}

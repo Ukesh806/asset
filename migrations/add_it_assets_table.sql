@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS it_assets (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    invoice_number VARCHAR(100),
+    name VARCHAR(100) NOT NULL,
+    model_name VARCHAR(100),
+    type VARCHAR(50),
+    status ENUM('Available', 'Assigned', 'Maintenance', 'Retired') DEFAULT 'Available',
+    department_id INT,
+    branch_id INT,
+    assigned_to INT,
+    image_url VARCHAR(255),
+    price DECIMAL(10,2),
+    stock_type ENUM('Hardware', 'Software', 'Other'),
+    purchase_date DATE,
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (department_id) REFERENCES departments(id),
+    FOREIGN KEY (branch_id) REFERENCES branches(id),
+    FOREIGN KEY (assigned_to) REFERENCES employees(id)
+);

@@ -1,0 +1,2 @@
+ALTER TABLE it_orders
+ADD COLUMN quantity INT NOT NULL DEFAULT 1;

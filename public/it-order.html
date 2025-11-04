@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Order - Asset Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <!-- Same navbar as index.html -->
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>IT Orders</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addITOrderModal">
+                        Create IT Order
+                    </button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table" id="itOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Invoice Number</th>
+                                        <th>Item Name</th>
+                                        <th>Model</th>
+                                        <th>Type</th>
+                                        <th>Quantity</th>
+                                        <th>Supplier</th>
+                                        <th>Price (UGX)</th>
+                                        <th>Assigned By</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Data will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add IT Order Modal -->
+    <div class="modal fade" id="addITOrderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New IT Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addITOrderForm">
+                        <div class="mb-3">
+                            <label class="form-label">Invoice Number</label>
+                            <input type="text" class="form-control" name="invoice_number" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Asset Name</label>
+                            <input type="text" class="form-control" name="asset_name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Model</label>
+                            <input type="text" class="form-control" name="model" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Asset Type</label>
+                            <select class="form-select" name="asset_type" id="typeSelect" required>
+                                <option value="">Select Type</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Software">Software</option>
+                                <option value="Network Equipment">Network Equipment</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" class="form-control" name="quantity" required min="1">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Supplier</label>
+                            <select class="form-select" name="supplier_id" id="supplierSelect" required>
+                                <option value="">Select Supplier</option>
+                                <!-- Suppliers will be loaded dynamically -->
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Price (UGX)</label>
+                            <input type="number" class="form-control" name="price" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Assigned By</label>
+                            <input type="text" class="form-control" name="assigned_by" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="saveITOrder()">Submit Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/it-order.js"></script>
+</body>
+</html>

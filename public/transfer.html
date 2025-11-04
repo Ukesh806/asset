@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asset Transfer - Asset Management System</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome from CDN (fixes font loading issue) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Your custom styles (make sure this exists on your server) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <span class="navbar-brand me-0">Asset Management</span>
+                <button class="btn btn-link nav-link text-white border-0 p-0 mx-2" onclick="window.location.href='index.html'">
+                    <i class="fas fa-home"></i> Home
+                </button>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="employees.html">Employees</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Store
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="assets.html">Assets</a></li>
+                            <li><a class="dropdown-item" href="category.html">Category</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Branch
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="branch-details.html">Branch Details</a></li>
+                            <li><a class="dropdown-item" href="branch-assets.html">Branch Assets</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Department
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="department-details.html">Department Details</a></li>
+                            <li><a class="dropdown-item" href="department-assets.html">Department Assets</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
+                            Warehouse
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="order.html">Order</a></li>
+                            <li><a class="dropdown-item active" href="transfer.html">Transfer</a></li>
+                            <li><a class="dropdown-item" href="claim.html">Claim</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Supply
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="supply-master.html">Supply Master</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Asset Transfer</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#transferModal">
+                        New Transfer
+                    </button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table" id="transferTable">
+                                <thead>
+                                    <tr>
+                                        <th>Transfer ID</th>
+                                        <th>Date</th>
+                                        <th>Asset</th>
+                                        <th>From Warehouse</th>
+                                        <th>To Branch</th>
+                                        <th>To Department</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Data will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transfer Modal -->
+    <div class="modal fade" id="transferModal" tabindex="-1" aria-labelledby="transferModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="transferModalLabel">Create New Transfer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="transferForm">
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <div class="form-check form-check-lg mb-3">
+                                    <input type="checkbox" class="form-check-input" name="from_warehouse" id="fromWarehouse" checked>
+                                    <label class="form-check-label fs-5" for="fromWarehouse">
+                                        <i class="fas fa-warehouse"></i> Transfer from Warehouse
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Transfer Date</label>
+                                <input type="date" class="form-control" name="transfer_date" required>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label required">To Branch</label>
+                                    <select name="to_branch_id" id="toBranchSelect" class="form-select" required>
+                                        <option value="">Select Branch</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label required">To Department</label>
+                                    <select name="to_department_id" id="toDepartmentSelect" class="form-select" required>
+                                        <option value="">Select Department</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label required">Assigned To</label>
+                                    <div class="position-relative">
+                                        <input type="text" id="employeeSearch" class="form-control" placeholder="Search employee by name or ID" autocomplete="off">
+                                        <div id="employeeResults" class="position-absolute w-100 mt-1 shadow bg-white rounded border" style="display: none; z-index: 1000; max-height: 200px; overflow-y: auto;">
+                                        </div>
+                                        <select name="assigned_to" id="assignedToSelect" required style="display: none;">
+                                            <option value="">Select Employee</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Transfer Items Section -->
+                        <div class="card mb-3">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Transfer Items</h5>
+                                <button type="button" class="btn btn-sm btn-primary" onclick="addTransferItem()">
+                                    <i class="fas fa-plus"></i> Add Item
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div id="transferItems" class="transfer-items-container">
+                                    <!-- Dynamic items will be added here -->
+                                </div>
+                                <div id="noItemsMessage" class="text-center mt-3">
+                                    <p class="text-muted">No items added yet. Click "Add Item" to start.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="saveTransfer()">Save Transfer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- Load scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/transfer.js"></script>
+  <script>
+    // Initialize transfer functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize form elements
+      const transferForm = document.getElementById('transferForm');
+      if (transferForm) {
+        // Initialize department dropdown
+        loadDepartments();
+        
+        // Initialize branch selection
+        const toBranchSelect = transferForm.querySelector('select[name="to_branch_id"]');
+        if (toBranchSelect) {
+            toBranchSelect.addEventListener('change', () => {
+                const branchId = toBranchSelect.value;
+                if (branchId) {
+                    loadDepartments(branchId);
+                }
+            });
+        }
+      }
+    });
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = 'login.html';
+      }
+    }
+  </script>
+</body>
+</html>
